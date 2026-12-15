@@ -7,4 +7,4 @@ llama-index-vector-stores-qdrant==0.11.0
 
 ollama==0.6.5
 python-dotenv==1.2.4
-qdrant-client==1.20.0
+qdrant-client==1.20.1
