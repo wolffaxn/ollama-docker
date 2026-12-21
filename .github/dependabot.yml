@@ -1,21 +1,60 @@
 version: 2
 updates:
-  - package-ecosystem: "docker"
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
-      time: "06:00"
-    assignees:
-      - "wolffaxn"
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dependencies"
 
-  - package-ecosystem: pip
+  - package-ecosystem: "docker-compose"
+    directories:
+      - "/docker/*"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      docker-compose:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(docker)"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "pip"
     directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
     groups:
       python-packages:
         patterns:
           - "*"
-    schedule:
-      interval: daily
-      time: "06:00"
-    assignees:
-      - "wolffaxn"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    labels:
+      - "dependencies"
