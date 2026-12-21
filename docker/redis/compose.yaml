@@ -1,7 +1,7 @@
 services:
   redis:
     container_name: redis
-    image: docker.io/redis:7.4.2-alpine
+    image: docker.io/redis:8.12.2-alpine
     command: redis-server /usr/local/etc/redis/redis.conf
     environment:
       - TZ=Europe/Berlin
