@@ -13,7 +13,7 @@ logging.basicConfig(
     datefmt="%Y-%m-%d %H:%M:%S",
     format="%(asctime)s - %(levelname)s - %(message)s",
     style="%",
-    level=logging.WARN
+    level=logging.WARNING
 )
 
 # load enviromental variables from .env file

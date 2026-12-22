@@ -1,5 +1,3 @@
-from typing import Optional
-
 from llama_index.storage.kvstore.redis import RedisKVStore
 from llama_index.vector_stores.qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
@@ -12,6 +10,7 @@ from tenacity import (
     wait_exponential,
 )
 
+
 class QdrantUtil:
     @retry(
         retry=retry_if_exception_type(ResponseHandlingException),
@@ -20,19 +19,14 @@ class QdrantUtil:
     )
     @staticmethod
     def get_client(
-        url: Optional[str] = None,
-        timeout: Optional[int] = None
+        url: str | None = None,
+        timeout: int | None = None
     ) -> QdrantClient:
-        qdrant_client = None
-        try:
-            # initialize Qdrant client
-            qdrant_client = QdrantClient(
-                url=url,
-                timeout=timeout
-            )
-        except Exception:
-            raise
-        return qdrant_client
+        # initialize Qdrant client
+        return QdrantClient(
+            url=url,
+            timeout=timeout
+        )
 
     @staticmethod
     def get_vectorstore(

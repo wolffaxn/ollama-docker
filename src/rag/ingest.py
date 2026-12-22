@@ -1,7 +1,7 @@
 import logging
 import os
+from collections.abc import Sequence
 from pathlib import Path
-from typing import List, Optional, Sequence, Union
 
 from config import RAGConfig
 from embeddings import Embedding, EmbeddingProvider
@@ -29,8 +29,8 @@ logger = logging.getLogger(__name__)
 config = RAGConfig
 
 def get_documents(
-    input_dir: Optional[Union[Path, str]] = None
-) -> List[Document]:
+    input_dir: Path | str | None = None
+) -> list[Document]:
     documents = None
 
     if not os.path.exists(input_dir):
@@ -47,7 +47,7 @@ def get_documents(
     return documents
 
 def run_pipeline(
-    documents: List[Document]
+    documents: list[Document]
 ) -> Sequence[BaseNode]:
 
     qdrant_client = QdrantUtil.get_client(
