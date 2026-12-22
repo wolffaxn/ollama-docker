@@ -1,7 +1,7 @@
 services:
   ollama:
     container_name: ollama
-    image: docker.io/ollama/ollama:0.5.7
+    image: docker.io/ollama/ollama:0.40.22
     environment:
       - OLLAMA_HOST=0.0.0.0
       - OLLAMA_KEEP_ALIVE=-1

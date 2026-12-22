@@ -1,7 +1,7 @@
 services:
   open-webui:
     container_name: open-webui
-    image: ghcr.io/open-webui/open-webui:v0.5.4
+    image: ghcr.io/open-webui/open-webui:v0.14.3
     environment:
       - TZ=Europe/Berlin
       - OPENAI_API_BASE_URL=http://pipelines:9099

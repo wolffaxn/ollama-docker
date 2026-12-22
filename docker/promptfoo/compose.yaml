@@ -1,7 +1,7 @@
 services:
   promptfoo:
     container_name: promptfoo
-    image: ghcr.io/promptfoo/promptfoo:0.89.1
+    image: ghcr.io/promptfoo/promptfoo:0.128.0
     environment:
       - PROMPTFOO_DISABLE_TELEMETRY=1
       - TZ=Europe/Berlin
