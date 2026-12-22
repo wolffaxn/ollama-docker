@@ -6,12 +6,12 @@
 
 - **Language & Runtime:** Python `>= 3.12` (`pyproject.toml`, `requirements.txt`) and Bash helper scripts (`*.sh`)
 - **Containerization:** Modular Docker Compose (`docker-compose.yaml` including 7 service files under `docker/*/compose.yaml`)
-- **Tooling:** `Makefile` wrapping `pip3` and `ruff`; `black` (`line-length = 120`) and `isort` (`profile = "black"`) configured in `pyproject.toml`
+- **Tooling:** `Makefile` wrapping `pip3` and `ruff`; `ruff` (`line-length = 120`, `target-version = "py312"`), `black` (`line-length = 120`), and `isort` (`profile = "black"`) configured in `pyproject.toml`
 - **CI/CD & Maintenance:** GitHub Actions (`.github/workflows/ci.yml` for Ruff linting and Compose validation), Dependabot (`.github/dependabot.yml` for `github-actions`, `docker-compose`, and `pip`), `.github/CODEOWNERS`, and `.github/stale.yml`
 
 ## Repository Structure
 
-- `src/rag/` — Python RAG pipeline (`config.py`, `ingest.py`, `retrieve-queryengine.py`, `retrieve-chatengine.py`, `embeddings.py`, `llm.py`, `ollama-llamaindex-pipeline.py`, `util.py`) and `.env`
+- `src/rag/` — Python RAG pipeline (`config.py`, `ingest.py`, `retrieve_queryengine.py`, `retrieve_chatengine.py`, `embeddings.py`, `llm.py`, `ollama_llamaindex_pipeline.py`, `util.py`) and `.env`
 - `assets/` — Local source documents ingested by `src/rag/ingest.py` (`DOCS_PATH=assets`)
 - `docker-compose.yaml` — Root Compose file using `include:` for all services under `docker/`
 - `docker/{traefik,ollama,open-webui,pipelines,promptfoo,qdrant,redis}/` — Per-service `compose.yaml`, `config/`, `data/`, and Traefik TLS helper (`docker/traefik/certificate.sh`)
