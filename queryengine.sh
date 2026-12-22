@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-python ./src/rag/retrieve-queryengine.py "$@"
+python ./src/rag/retrieve_queryengine.py "$@"

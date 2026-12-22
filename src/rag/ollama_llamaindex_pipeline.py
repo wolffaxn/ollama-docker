@@ -9,7 +9,7 @@ requirements: llama-index-core, llama-index-embeddings-ollama, llama-index-llms-
 """
 
 import os
-from typing import Generator, Iterator, List, Union
+from collections.abc import Generator, Iterator
 
 from pydantic import BaseModel
 
@@ -29,13 +29,11 @@ class Pipeline:
         self.index = None
 
         self.valves = self.Valves(
-            **{
-                "OLLAMA_BASE_URL": os.getenv("OLLAMA_BASE_URL", "http://host.docker.internal:7869/"),
-                "OLLAMA_MODEL": os.getenv("OLLAMA_MODEL", "llama3.1:8b"),
-                "EMBEDDING_MODEL": os.getenv("EMBEDDING_MODEL", "jina/jina-embeddings-v2-base-de:latest"),
-                "QDRANT_URL": os.getenv("QDRANT_URL", "http://qdrant:6333/"),
-                "QDRANT_COLLECTION_NAME": os.getenv("QDRANT_COLLECTION_NAME", "documents")
-            }
+            OLLAMA_BASE_URL=os.getenv("OLLAMA_BASE_URL", "http://host.docker.internal:7869/"),
+            OLLAMA_MODEL=os.getenv("OLLAMA_MODEL", "llama3.1:8b"),
+            EMBEDDING_MODEL=os.getenv("EMBEDDING_MODEL", "jina/jina-embeddings-v2-base-de:latest"),
+            QDRANT_URL=os.getenv("QDRANT_URL", "http://qdrant:6333/"),
+            QDRANT_COLLECTION_NAME=os.getenv("QDRANT_COLLECTION_NAME", "documents"),
         )
 
     async def on_startup(self):
@@ -69,8 +67,6 @@ class Pipeline:
         )
 
         # This function is called when the server is started.
-        global index
-
         client = QdrantClient(
             url=self.valves.QDRANT_URL,
             timeout=self.REQUEST_TIMEOUT
@@ -80,15 +76,14 @@ class Pipeline:
             collection_name=self.valves.QDRANT_COLLECTION_NAME
         )
         self.index = VectorStoreIndex.from_vector_store(vector_store)
-        pass
 
     async def on_shutdown(self):
         # This function is called when the server is stopped.
         pass
 
     def pipe(
-        self, user_message: str, model_id: str, messages: List[dict], body: dict
-    ) -> Union[str, Generator, Iterator]:
+        self, user_message: str, model_id: str, messages: list[dict], body: dict
+    ) -> str | Generator | Iterator:
         # This is where you can add your custom RAG pipeline.
         # Typically, you would retrieve relevant information from your knowledge base and synthesize it to generate a response.
 
