@@ -1,7 +1,7 @@
 services:
   qdrant:
     container_name: qdrant
-    image: docker.io/qdrant/qdrant:v1.20.3
+    image: docker.io/qdrant/qdrant:v1.20.4
     environment:
       - TZ=Europe/Berlin
     # ports:

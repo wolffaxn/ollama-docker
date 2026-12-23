@@ -1,7 +1,7 @@
 services:
   traefik:
     container_name: traefik
-    image: docker.io/traefik:v3.8.1
+    image: docker.io/traefik:v3.8.2
     environment:
       - TZ=Europe/Berlin
     ports:
